@@ -1,6 +1,6 @@
 name: Tahaddani
 options:
-  bundleIdPrefix: com.tahaddani
+  bundleIdPrefix: com.tahaddaniquiz
   deploymentTarget:
     iOS: "17.0"
   developmentLanguage: ar
@@ -40,7 +40,7 @@ targets:
         LSApplicationCategoryType: public.app-category.trivia-games
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.tahaddani.app
+        PRODUCT_BUNDLE_IDENTIFIER: com.tahaddaniquiz.app
         TARGETED_DEVICE_FAMILY: "1"
         SWIFT_VERSION: "5.0"
         CURRENT_PROJECT_VERSION: "1"

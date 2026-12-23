@@ -19,7 +19,7 @@ public struct QuizCategory: Identifiable, Equatable, Sendable {
 }
 
 public enum Catalog {
-    public static let productPrefix = "com.tahaddani.app."
+    public static let productPrefix = "com.tahaddaniquiz.app."
     public static let allAccessID = productPrefix + "pack.all"
 
     /// Order matters: the index is the category id in questions.json and in challenge codes.
