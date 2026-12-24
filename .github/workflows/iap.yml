@@ -1,0 +1,25 @@
+name: In-app purchases
+
+# Creates / completes the game's in-app purchases in App Store Connect (tools/asc_iap.py).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  iap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create in-app purchases
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          python3 -m venv /tmp/v && /tmp/v/bin/pip install -q pyjwt cryptography
+          trap 'rm -f /tmp/key.p8' EXIT
+          printf '%s\n' "$ASC_KEY_P8" > /tmp/key.p8
+          SHOT=docs/iap_review.png; [ -f "$SHOT" ] || SHOT=
+          ASC_KEY_PATH=/tmp/key.p8 /tmp/v/bin/python tools/asc_iap.py 6850942318 $SHOT
